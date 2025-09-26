@@ -31,10 +31,14 @@ extern void dc_register_init(void);
 extern void dc_string_init(void);
 extern void input_cleanup(void);
 
+#define dc_malloc bc_num_malloc
+#define dc_realloc bc_num_realloc
+
 extern size_t dc_strlen(dc_str);
 extern const char *dc_str2charp(dc_str);
 extern const char *dc_system(const char *);
 extern void *dc_malloc(size_t);
+extern void *dc_realloc(void *, size_t, size_t);
 extern struct dc_array *dc_get_stacked_array(int);
 
 extern void dc_monop(int (*)(dc_num, int, dc_num *), int);

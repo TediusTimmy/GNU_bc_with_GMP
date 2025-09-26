@@ -58,6 +58,18 @@ dc_malloc(size_t len)
 	return result;
 }
 
+/* realloc or die */
+void *
+dc_realloc(void* oldptr, size_t oldlen, size_t newlen)
+{
+	void *result = realloc(oldptr, newlen);
+	oldlen = 0; /* Silence the warning. */
+
+	if (result == NULL)
+		dc_memfail();
+	return result;
+}
+
 
 /* print the id in a human-understandable form
  *  fp is the output stream to place the output on

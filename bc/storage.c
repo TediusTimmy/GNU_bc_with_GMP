@@ -374,7 +374,7 @@ get_array_num (int var_index, unsigned long idx)
 
   if (var_index >= a_count)
     {
-      rt_error ("Internal Error.");
+      rt_error ("Array %d invalid.", var_index);
       return NULL;
     }
 
@@ -598,7 +598,7 @@ store_array (int var_name)
 
   if (var_name >= a_count)
     {
-      rt_error ("Internal Error.");
+      rt_error ("Array %d invalid.", var_name);
       return;
     }
 
@@ -682,7 +682,7 @@ load_array (int var_name)
 
   if (var_name >= a_count)
     {
-      rt_error ("Internal Error.");
+      rt_error ("Array %d invalid.", var_name);
       return;
     }
 
@@ -768,7 +768,7 @@ decr_array (int var_name)
 
   if (var_name >= a_count)
     {
-      rt_error ("Internal Error.");
+      rt_error ("Array %d invalid.", var_name);
       return;
     }
 
@@ -856,7 +856,7 @@ incr_array (int var_name)
 
   if (var_name >= a_count)
     {
-      rt_error ("Internal Error.");
+      rt_error ("Array %d invalid.", var_name);
       return;
     }
 
@@ -1052,7 +1052,7 @@ process_params (program_counter *progctr, int func)
 		ix = (int) bc_num2long (ex_stack->s_num);
 		if (get_array_num (ix, 0) == NULL)
 		  {
-		    rt_error ("Internal Error.");
+		    rt_error ("Array %d invalid.", ix);
 		    return;
 		  }
 	
